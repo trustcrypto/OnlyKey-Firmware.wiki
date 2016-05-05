@@ -1,5 +1,13 @@
 Release Notes
 
+**Flash_Read.ino**
+
+Use this sketch to read out the flash values. This method can be used to validate the contents of flash for security evaluation purposes. 
+
+**Flash Security Feature**
+
+The Freescale MK20 has flash security features. These features are enabled when a PIN has been set on the OnlyKey and are disabled when a factory default is conducted on the OnlyKey. WARNING - Changes to the flash security settings can brick your device. We tested this feature in this release to ensure this does not happen but any changes you make are at your own risk.
+
 **LED Definitions**
 
 Solid Light = Unlocked
