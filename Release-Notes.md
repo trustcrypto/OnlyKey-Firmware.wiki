@@ -3,10 +3,15 @@ Release Notes
 **LED Definitions**
 
 Solid Light = Unlocked
+
 No Light = Locked
+
 Single Flash = Button Pressed
+
 3 Flash = Wrong PIN
+
 Continuous Flash = Exceeded PIN tries
+
 
 **Cryptographically Secure Random Number Generator**
 
