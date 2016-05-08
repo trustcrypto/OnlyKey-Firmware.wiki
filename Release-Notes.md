@@ -6,7 +6,7 @@ Use this sketch to read out the flash values. This method can be used to validat
 
 **Flash Security Feature**
 
-The Freescale MK20 has flash security features. These features are enabled when a PIN has been set on the OnlyKey and are disabled when a factory default is conducted on the OnlyKey. WARNING - Changes to the flash security settings can brick your device. We tested this feature in this release to ensure this does not happen but any changes you make are at your own risk.
+The Freescale MK20 has flash security features. These features are enabled the first time a device is powered on after loading firmware. WARNING - Changes to the flash security settings can brick your device. We tested this feature in this release to ensure this does not happen but any changes you make are at your own risk.
 
 With Flash security enabled all read and write to flash memory from external sources is disabled. In order to disable flash security a jumper must be placed between the two connectors shown in the following image while the device is powered on.
 
