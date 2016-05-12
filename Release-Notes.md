@@ -1,5 +1,9 @@
 ***Release Notes***
 
+**OnlyKey_Standalone_test.ino**
+
+Use this sketch to test the basic functionality of the OnlyKey without the need for the Chrome App. This can be run on the Teensy 3.2 without any keypad needed. Just load the sketch and touch PIN 01 to type out a username, password, and OTP. WARNING - FOR TESTING ONLY. DO NOT USE THIS WITH SENSITIVE INFORMATION. SINCE THERE IS NO KEYPAD OR PIN REQUIRED TO USE THIS SKETCH THERE IS NO PROTECTION OF SENSITIVE INFORMATION.
+
 **Flash_Read.ino**
 
 Use this sketch to read out the flash values. This method can be used to validate the contents of flash for security evaluation purposes. 
