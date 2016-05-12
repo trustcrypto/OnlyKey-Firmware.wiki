@@ -13,7 +13,7 @@ Use this sketch to read out the flash values. This method can be used to validat
 
 **Encryption Libraries**
 
-Originally the plan was to use the AES-128 library (From Yubico Github). This has been replaced with an implementation of AES-256-GCM. This implementation provides superior protection as each encryption operation uses a different IV so encrypting the same plaintext with the same key yields different ciphertext. 
+The original AES-128 library (From Yubico Github) has been replaced with an implementation of AES-256-GCM. This implementation provides superior protection as each encryption operation uses a different IV so encrypting the same plaintext with the same key yields different ciphertext. 
 
 **Flash Security Feature**
 
