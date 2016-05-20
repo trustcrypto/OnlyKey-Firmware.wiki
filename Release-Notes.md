@@ -2,6 +2,9 @@
 
 **Arduino Sketches Included**
 
+**OnlyKey_Alpha.ino**
+
+This is the official alpha release of the OnlyKey firmware. Just load the sketch and configure with the OnlyKey Chrome App. WARNING - FOR TESTING ONLY. DO NOT USE THIS WITH SENSITIVE INFORMATION. 
 
 **OnlyKey_Standalone_test.ino**
 
