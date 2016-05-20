@@ -4,7 +4,7 @@
 
 **Q** - What does entering the self destruct PIN do?
 
-**A** - Currently this overwrites the content of EEPROM with 0s. Before the final release this will also overwrite the portion of flash used for storage of sensitive information.
+**A** - Currently this overwrites the content of EEPROM (where your usernames and passwords are stored). 
 
 **Q** - When should I use the self destruct PIN?
 
