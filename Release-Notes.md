@@ -14,11 +14,13 @@ Use this sketch to test the basic functionality of the OnlyKey without the need 
 
 Use this sketch to read out the flash values. This method can be used to validate the contents of flash for security evaluation purposes. 
 
-**Encryption Libraries**
+**Features**
+
+**Encryption**
 
 The original AES-128 library (From Yubico Github) has been replaced with an implementation of AES-256-GCM. This implementation provides superior protection as each encryption operation uses a different IV so encrypting the same plaintext with the same key yields different ciphertext. 
 
-**Flash Security Feature**
+**Flash Security**
 
 The Freescale MK20 has flash security features. These features are enabled the first time a device is powered on after loading firmware. WARNING - Changes to the flash security settings can brick your device. We tested this feature in this release to ensure this does not happen but any changes you make are at your own risk.
 
