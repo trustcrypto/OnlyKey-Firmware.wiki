@@ -4,7 +4,7 @@
 
 **Q** - What does entering the self destruct PIN do?
 
-**A** - Currently this overwrites the content of EEPROM (where your usernames and passwords are stored). 
+**A** - Currently this overwrites the content of EEPROM (where your usernames and passwords are stored) and the variables stored in flash sectors (TOTP/U2F Keys). 
 
 **Q** - When should I use the self destruct PIN?
 
