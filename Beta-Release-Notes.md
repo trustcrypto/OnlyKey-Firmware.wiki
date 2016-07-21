@@ -1,30 +1,28 @@
 ***Release Notes***
 
-**Arduino Sketches Included**
+**Firmware Versions Included**
 
-**OnlyKey_Alpha.ino**
+**OnlyKey_Beta_US.cpp.hex**
 
-This is the official alpha release of the OnlyKey firmware. Just load the sketch and configure with the OnlyKey Chrome App. WARNING - FOR TESTING ONLY. DO NOT USE THIS WITH SENSITIVE INFORMATION. 
+This is the official beta release of the OnlyKey firmware US Version. For further explanation on the differences between the US and International versions see our [FAQs] (https://github.com/onlykey/OnlyKey-Firmware-US/wiki/FAQs). Just load the firmware (firmware loading demonstration video here) and configure with the OnlyKey Chrome App (available from the Chrome Web App Store [here] (https://chrome.google.com/webstore/detail/onlykey-configuration/adafilbceehejjehoccladhbkgbjmica)).
 
-**OnlyKey_Standalone_test.ino**
+**OnlyKey_Beta_IN.cpp.hex**
 
-Use this sketch to test the basic functionality of the OnlyKey without the need for a keypad. This can be run on the Teensy 3.2. Just load the sketch and configure with the OnlyKey Chrome App. WARNING - FOR TESTING ONLY. DO NOT USE THIS WITH SENSITIVE INFORMATION. SINCE THERE IS NO KEYPAD OR PIN REQUIRED TO USE THIS SKETCH THERE IS NO PROTECTION OF SENSITIVE INFORMATION.
-
-**OnlyKey_Flash_Read.ino**
-
-Use this sketch to read out the flash values. This method can be used to validate the contents of flash for security evaluation purposes. 
+This is the official beta release of the OnlyKey firmware IN Version. For further explanation on the differences between the US and International versions see our [FAQs] (https://github.com/onlykey/OnlyKey-Firmware-US/wiki/FAQs). Just load the firmware (firmware loading demonstration video here) and configure with the OnlyKey Chrome App (available from the Chrome Web App Store [here] (https://chrome.google.com/webstore/detail/onlykey-configuration/adafilbceehejjehoccladhbkgbjmica)). 
 
 **Features**
 
 **Encryption**
 
-The original AES-128 library (From Yubico Github) has been replaced with an implementation of AES-256-GCM. This implementation provides superior protection as each encryption operation uses a different IV so encrypting the same plaintext with the same key yields different ciphertext. 
+The original AES-128 library (From Yubico Github) has been replaced with an implementation of AES-256-GCM. 
 
 **Flash Security**
 
-The Freescale MK20 has flash security features. These features are enabled the first time a device is powered on after loading firmware. WARNING - Changes to the flash security settings can brick your device. We tested this feature in this release to ensure this does not happen but any changes you make are at your own risk.
+The Freescale MK20 has flash security features. These features are enabled the first time a device is powered on after loading firmware. WARNING - Changes to the flash security settings can brick your device. We tested this feature in this release to ensure this does not happen but any changes you make to source code are at your own risk.
 
-With Flash security enabled all read and write to flash memory from external sources is disabled. In order to disable flash security a jumper must be placed between the two connectors shown in the following image while the device is powered on.
+With Flash security enabled all read and write to flash memory from external sources is disabled. In order to disable flash security a jumper must be placed between the two connectors shown in the following image while the device is powered on which completes a mass erase. 
+
+![](https://drive.google.com/file/d/0B7SBNa10_4RhSUFqaVJxQmdkR1E/view?usp=sharing)
 
 This will also completely wipe everything from the OnlyKey. If you would like to read more about the flash security features of the MK20 here is the document that describes in detail - https://www.pjrc.com/teensy/K20P64M72SF1RM.pdf
 
