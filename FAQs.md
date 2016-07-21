@@ -1,3 +1,9 @@
+**Q** - Why have the two different versions of Firmware
+
+**A** - There are two big reasons to have the two separate versions of firmware.
+1) The International Version is not subject to any export restrictions that would apply to export of crypto outside of the US since it performs no encryption.
+2) By actually having a version in use that does not utilize encryption the plausible deniability feature is actually plausible. If for example all devices shipped with encryption and a plausible deniability mode it would not be plausible that a device does not perform encryption because anyone with the ability to search online would see that this is a feature available on all devices. By having this as a feature on some devices and other devices being legitimately without any encryption capabilities it is plausible that your device does not utilize encryption.
+
 **Q** - Why not sign the firmware with a code signing certificate?
 
 **A** - We did consider this option but there is one big security weakness this introduces. If the registered holder of the signing certificate is forced to give up the private key then whoever gains access to the private key could make modifications to the firmware and release it to unsuspecting users. 
@@ -30,11 +36,7 @@ If you think an adversary has the resources to decap a chip and inspect the cont
 
 **Q** - The International Version firmware is essentially a stripped down version of the U.S. Version firmware. The crypto libraries have been removed so that it will be a fully functional password manager but not utilize encryption and may be usable in countries where encryption is illegal.
 
-**Q** - Why have the two different versions of Firmware
 
-**A** - There are two big reasons to have the two separate versions of firmware.
-1) The International Version is not subject to any export restrictions that would apply to export of crypto outside of the US since it performs no encryption.
-2) By actually having a version in use that does not utilize encryption the plausible deniability feature is actually plausible. If for example all devices shipped with encryption and a plausible deniability mode it would not be plausible that a device does not perform encryption because anyone with the ability to search online would see that this is a feature available on all devices. By having this as a feature on some devices and other devices being legitimately without any encryption capabilities it is plausible that your device does not utilize encryption.
 
 
 
