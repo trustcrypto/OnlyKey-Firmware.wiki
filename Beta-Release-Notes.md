@@ -22,7 +22,7 @@ The Freescale MK20 has flash security features. These features are enabled the f
 
 With Flash security enabled all read and write to flash memory from external sources is disabled. In order to disable flash security a jumper must be placed between the two connectors shown in the following image while the device is powered on which completes a mass erase. 
 
-![](https://drive.google.com/file/d/0B7SBNa10_4RhSUFqaVJxQmdkR1E/view?usp=sharing)
+![](https://www.googledrive.com/host/0B7SBNa10_4RhSUFqaVJxQmdkR1E)
 
 This will also completely wipe everything from the OnlyKey. If you would like to read more about the flash security features of the MK20 here is the document that describes in detail - https://www.pjrc.com/teensy/K20P64M72SF1RM.pdf
 
