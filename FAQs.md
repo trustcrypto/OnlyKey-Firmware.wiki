@@ -1,3 +1,7 @@
+**Q** - What specifically are the differences between the U.S. Version firmware and the International Version firmware
+
+**A** - The International Version firmware is essentially a stripped down version of the U.S. Version firmware. The crypto libraries have been removed so that it will be a fully functional password manager but not utilize encryption and may be usable in countries where encryption is illegal.
+
 **Q** - Why have the two different versions of Firmware
 
 **A** - There are two big reasons to have the two separate versions of firmware.
@@ -32,9 +36,6 @@ Form more information on Plausible Deniability encryption see https://en.wikiped
 
 If you think an adversary has the resources to decap a chip and inspect the contents with an electron microscope, or equivalent method, and is willing to spend these resources to obtain your passwords, then this implementation of plausible deniability would be defeated as there is no tamper respondent enclosure surrounding the device. 
 
-**Q** - What specifically are the differences between the U.S. Version firmware and the International Version firmware
-
-**Q** - The International Version firmware is essentially a stripped down version of the U.S. Version firmware. The crypto libraries have been removed so that it will be a fully functional password manager but not utilize encryption and may be usable in countries where encryption is illegal.
 
 
 
