@@ -38,9 +38,7 @@ In addition to this, we enable the [Kinetis flash security] (http://cache.nxp.co
 
 When a connection is placed between these two points it does two things, first it proves that a user is present there is no way for malware running on the connected computer to do this, second it does a mass erase of the OnlyKey. A mass erase essentially wipes everything and returns the chip to a factory default state. Once this is complete new firmware can be loaded to the Onlykey.
 
-If you would like to read more about the flash security features of the MK20 here is the document that describes in detail - https://www.pjrc.com/teensy/K20P64M72SF1RM.pdf
-
-WARNING - Changes to the flash security settings can brick your device. We tested this feature to ensure this does not happen but any changes you make to source code are at your own risk.
+If you would like to read more about the flash security features of the MK20 [here] (https://www.pjrc.com/teensy/K20P64M72SF1RM.pdf) is a document that describes in detail. If you plan to mess around with the flash security features - WARNING - Changes to the flash security settings can brick your device. We tested this feature to ensure this does not happen but any changes you make to source code are at your own risk.
 
 ##LED Definitions
 
