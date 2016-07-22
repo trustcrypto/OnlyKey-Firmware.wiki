@@ -10,12 +10,6 @@ This is the official beta release of the OnlyKey firmware US Version. For furthe
 
 This is the official beta release of the OnlyKey firmware IN Version. For further explanation on the differences between the US and International versions see our [FAQs] (https://github.com/onlykey/OnlyKey-Firmware-US/wiki/FAQs). Just load the firmware (firmware loading demonstration video here) and configure with the OnlyKey Chrome App (available from the Chrome Web App Store [here] (https://chrome.google.com/webstore/detail/onlykey-configuration/adafilbceehejjehoccladhbkgbjmica)). 
 
-**Features**
-
-**Encryption**
-
-The original AES-128 library (From Yubico Github) has been replaced with an implementation of AES-256-GCM. 
-
 **Flash Security**
 
 The Freescale MK20 has flash security features. These features are enabled the first time a device is powered on after loading firmware. WARNING - Changes to the flash security settings can brick your device. We tested this feature in this release to ensure this does not happen but any changes you make to source code are at your own risk.
