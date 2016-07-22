@@ -34,9 +34,122 @@ A simplified explanation of these levels can be found on [wikipedia] (https://en
 While we do not plan on pursuing FIPS certification we can attest that some of the requirements of FIPS certification are met such as using at least one approved algorithm (FIPS 140-2 Level 1 - AES-256 is an approved algorithm). The coating of the OnlyKey would be difficult to remove and removing it would likely result in evidence that it was tampered with (FIPS 140-2 Level 2). 
 
 In addition to this, we enable the [Kinetis flash security] (http://cache.nxp.com/files/microcontrollers/doc/app_note/AN4507.pdf) the first time the device is used. This ensures that the firmware, and all sensitive information stored in memory is essentially locked down. The ability to read or write to the chip from external sources is disabled. The only way to clear this so the OnlyKey can load new firmware is to place a jumper between the two touch points of the OnlyKey shown here: 
-![](https://camo.githubusercontent.com/54307ed657a7788d776fae776cc56a879ec6d3e1/68747470733a2f2f7777772e676f6f676c6564726976652e636f6d2f686f73742f30423753424e6131305f3452685355467161564a78516d646b523145)
+![](https://www.googledrive.com/host/0B7SBNa10_4RhSUFqaVJxQmdkR1E)
 
 When a connection is placed between these two points it does two things, first it proves that a user is present there is no way for malware running on the connected computer to do this, second it does a mass erase of the OnlyKey. A mass erase essentially wipes everything and returns the chip to a factory default state. Once this is complete new firmware can be loaded to the Onlykey.
+
+If you would like to read more about the flash security features of the MK20 here is the document that describes in detail - https://www.pjrc.com/teensy/K20P64M72SF1RM.pdf
+
+WARNING - Changes to the flash security settings can brick your device. We tested this feature to ensure this does not happen but any changes you make to source code are at your own risk.
+
+##LED Definitions
+
+Solid Light = Unlocked
+
+No Light = Locked
+
+Single Flash = Button Pressed
+
+3 Flash = Wrong PIN
+
+Continuous Flash = Exceeded PIN tries
+
+
+##Cryptographically Secure Random Number Generator
+
+After much research it was concluded that Arduino and other microcontrollers such as MK20 are not ideal for generating truly random numbers. While the Arduino Reference Manual recommends using analog pins, which read random atmospheric noise to seed a PRNG, it was concluded that this method alone may not generate a cryptographically secure random number. The paper here goes into more detail - http://benedikt.sudo.is/ardrand.pdf. A true random number generator uses non-deterministic sources to produce randomness. Thus, the random number generation function in use requires user provided entropy. This is similar to how TrueCrypt used mouse movements to generate entropy during key generation. The OnlyKey RNG function uses a combination of the entropy provided from two separate analog pins (atmospheric noise) and the user’s key presses on the six capacitive touch sensors (conductivity of user’s skin, duration of key press, number of key presses, conductivity of air).
+
+Below is an example of values read from the analog 0 pin and the touchpins values, read once per second for 3 seconds without any user provided entropy.
+
+Analog 0 Value = 123
+
+Touchpin 1 Value = 552
+
+Touchpin 2 Value = 553
+
+Touchpin 3 Value = 607
+
+Touchpin 4 Value = 700
+
+Touchpin 5 Value = 662
+
+Touchpin 6 Value = 723
+
+
+Analog 0 Value = 87
+
+Touchpin 1 Value = 553
+
+Touchpin 2 Value = 555
+
+Touchpin 3 Value = 610
+
+Touchpin 4 Value = 700
+
+Touchpin 5 Value = 663
+
+Touchpin 6 Value = 724
+
+
+Analog 0 Value = 242
+
+Touchpin 1 Value = 552
+
+Touchpin 2 Value = 553
+
+Touchpin 3 Value = 605
+
+Touchpin 4 Value = 699
+
+Touchpin 5 Value = 662
+
+Touchpin 6 Value = 723
+
+Without any interaction from the user there is entropy generated from analog 0 and some entropy generated from the touchpins. The touchpin’s values change slightly based on temperature, humidity, and no two pins have exactly the same sensing calibration. Below is an example of values read from the analog 0 pin and the touchpins, values read once per second for 3 seconds with user entering a three digit PIN.
+
+Analog 0 Value = 221
+
+Touchpin 1 Value = 551
+
+Touchpin 2 Value = 559
+
+Touchpin 3 Value = 6452
+
+Touchpin 4 Value = 700
+
+Touchpin 5 Value = 662
+
+Touchpin 6 Value = 709
+
+Analog 0 Value = 84
+
+Touchpin 1 Value = 550
+
+Touchpin 2 Value = 559
+
+Touchpin 3 Value = 611
+
+Touchpin 4 Value = 712
+
+Touchpin 5 Value = 5684
+
+Touchpin 6 Value = 729
+
+Analog 0 Value = 130
+
+Touchpin 1 Value = 550
+
+Touchpin 2 Value = 553
+
+Touchpin 3 Value = 609
+
+Touchpin 4 Value = 6228
+
+Touchpin 5 Value = 669
+
+Touchpin 6 Value = 721
+
+With user interaction, the touchpin values change significantly. Also the touchpins next to the button that was pressed change slightly just from the proximity of a user’s finger to that button. As implemented, touchpin values are read from all six capacitive touch sensors once every ~10ms and users are required to have a PIN of 7 – 10 digits. During a typical login (One button press per second), this generates approximately 56 - 80 numbers based on the conductivity of a user’s skin and 280 - 400 numbers based on the conductivity of the air around the buttons not being pressed. By performing xor and bitshift operations on these numbers we can generate a random number that is based on non-deterministic values that are completely unpredictable. Additionally, if a user enters an incorrect PIN this would generate even more entropy as this would require reentering the PIN and during use the buttons are also pressed to select sites to authenticate to which generates constantly unpredictable entropy.
 
 # Future Features
 
