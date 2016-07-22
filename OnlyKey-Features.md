@@ -4,6 +4,11 @@
 
 ## Two-Factor Authentication
 
+There are 3 methods of two-factor authentication supported by Onlykey.
+* Google Authenticator (TOTP)
+* Universal 2nd Factor Authentication (U2F)
+* Yubico One-Time Password 
+
 ### Google Authenticator (TOTP)
 
 ### Universal 2nd Factor Authentication (U2F)
