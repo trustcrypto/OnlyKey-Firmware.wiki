@@ -34,7 +34,7 @@ A simplified explanation of these levels can be found on [wikipedia] (https://en
 While we do not plan on pursuing FIPS certification we can attest that some of the requirements of FIPS certification are met such as using at least one approved algorithm (FIPS 140-2 Level 1 - AES-256 is an approved algorithm). The coating of the OnlyKey would be difficult to remove and removing it would likely result in evidence that it was tampered with (FIPS 140-2 Level 2). 
 
 In addition to this, we enable the [Kinetis flash security] (http://cache.nxp.com/files/microcontrollers/doc/app_note/AN4507.pdf) the first time the device is used. This ensures that the firmware, and all sensitive information stored in memory is essentially locked down. The ability to read or write to the chip from external sources is disabled. The only way to clear this so the OnlyKey can load new firmware is to place a jumper between the two touch points of the OnlyKey shown here: 
-![](https://drive.google.com/file/d/0B7SBNa10_4RhSUFqaVJxQmdkR1E/view?usp=sharing)
+![](https://camo.githubusercontent.com/54307ed657a7788d776fae776cc56a879ec6d3e1/68747470733a2f2f7777772e676f6f676c6564726976652e636f6d2f686f73742f30423753424e6131305f3452685355467161564a78516d646b523145)
 
 When a connection is placed between these two points it does two things, first it proves that a user is present there is no way for malware running on the connected computer to do this, second it does a mass erase of the OnlyKey. A mass erase essentially wipes everything and returns the chip to a factory default state. Once this is complete new firmware can be loaded to the Onlykey.
 
