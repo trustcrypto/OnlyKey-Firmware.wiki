@@ -2,6 +2,8 @@
 
 ## Password Manager
 
+The primary benefit to having an OnlyKey is that instead of having to remember all of your passwords you can just remember a 6 - 10 digit PIN. You can set 12 unique 32 character passwords along with the usernames and even two-factor authentication to your OnlyKey. This way whenever you need to log in you just detach the OnlyKey from you keyring and enter your PIN to unlock your passwords. The Onlykey automatically types them into the login fields for you with the press of a button.
+
 ## Two-Factor Authentication
 
 There are 3 methods of two-factor authentication supported by Onlykey.
