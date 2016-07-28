@@ -52,7 +52,11 @@ For more information on Yubico OTP see [this] (https://www.yubico.com/products/s
 
 ## Plausible Deniability
 
+Ever since Truecrypt the idea of plausible deniability has been fascinating to me. OnlyKey allows the use of a hidden profile and a fake profile that essentially provides a cover story. The fake profile can be activated and the goal of this feature is that proof that the hidden profile even exists is impossible to prove. This way you can plausibly deny that the OnlyKey uses encryption. Is it just a basic password manager or is there another hidden profile that is only activated if you know the secret PIN? More on this feature in the [FAQ] (https://github.com/onlykey/OnlyKey-Firmware/wiki/FAQs).
+
 ## Self-Destruct
+
+Wouldn't it be nice to know that your data is protected, and if you are in a pinch or forced to give up your PIN there is an easy way to make sure that your data does not get into the wrong hands. That is what the Self-Destruct feature is all about. You set this PIN code whenever you first set up your OnlyKey and then if you or anyone else ever enters it the OnlyKey wipes all of the sensitive data you have stored on it. More information on this feature is available in the [FAQ] (https://github.com/onlykey/OnlyKey-Firmware/wiki/FAQs).
 
 ## Hardware Security
 
