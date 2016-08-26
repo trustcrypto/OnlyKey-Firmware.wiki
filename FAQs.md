@@ -8,10 +8,6 @@
 1) The International Version is not subject to any export restrictions that would apply to export of crypto outside of the US since it performs no encryption.
 2) By actually having a version in use that does not utilize encryption the plausible deniability feature is actually plausible. If for example all devices shipped with encryption and a plausible deniability mode it would not be plausible that a device does not perform encryption because anyone with the ability to search online would see that this is a feature available on all devices. By having this as a feature on some devices and other devices being legitimately without any encryption capabilities it is plausible that your device does not utilize encryption.
 
-**Q** - Why not sign the firmware with a code signing certificate?
-
-**A** - We did consider this option but there is one big security weakness this introduces. If the registered holder of the signing certificate is forced to give up the private key then whoever gains access to the private key could make modifications to the firmware and release it to unsuspecting users. 
-
 **Q** - What does entering the self destruct PIN do?
 
 **A** - Currently this overwrites the content of EEPROM (where your usernames and passwords are stored) and the variables stored in flash sectors (TOTP/U2F Keys). 
@@ -36,8 +32,9 @@ Form more information on Plausible Deniability encryption see https://en.wikiped
 
 If you think an adversary has the resources to decap a chip and inspect the contents with an electron microscope, or equivalent method, and is willing to spend these resources to obtain your passwords, then this implementation of plausible deniability would be defeated as there is no tamper respondent enclosure surrounding the device. 
 
+**Q** - Why not sign the firmware with a code signing certificate?
 
-
+**A** - We did consider this option but there is one big security weakness this introduces. If the registered holder of the signing certificate is forced to give up the private key then whoever gains access to the private key could make modifications to the firmware and release it to unsuspecting users. 
 
 
 
