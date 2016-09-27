@@ -87,6 +87,10 @@ OnlyKey's implementation of the Yubico OTP is based on the open source library p
 
 For more information on Yubico OTP see [this] (https://www.yubico.com/products/services-software/personalization-tools/yubikey-otp/)
 
+## SSH Login (EXPERIMENTAL)
+
+See https://github.com/trustcrypto/onlykey-agent
+
 ##Cryptographically Secure Random Number Generator
 
 After much research it was concluded that Arduino and other microcontrollers such as MK20 are not ideal for generating truly random numbers. While the Arduino Reference Manual recommends using analog pins, which read random atmospheric noise to seed a PRNG, it was concluded that this method alone may not generate a cryptographically secure random number. The paper here goes into more detail - http://benedikt.sudo.is/ardrand.pdf. A true random number generator uses non-deterministic sources to produce randomness. Thus, the random number generation function in use requires user provided entropy. This is similar to how TrueCrypt used mouse movements to generate entropy during key generation. The OnlyKey RNG function uses a combination of the entropy provided from two separate analog pins (atmospheric noise) and the user’s key presses on the six capacitive touch sensors (conductivity of user’s skin, duration of key press, number of key presses, conductivity of air).
